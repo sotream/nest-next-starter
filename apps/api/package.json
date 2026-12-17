@@ -33,7 +33,7 @@
     "class-validator": "^0.15.1",
     "cookie-parser": "^1.4.7",
     "cron": "4.4.0",
-    "helmet": "^8.3.0",
+    "helmet": "^9.0.0",
     "ioredis": "^5.11.1",
     "kafkajs": "^2.2.4",
     "nestjs-pino": "^5.3.2",
