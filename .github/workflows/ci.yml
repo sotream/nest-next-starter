@@ -139,14 +139,8 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
-      # Gate on what ships: production dependencies only.
-      - run: pnpm audit --prod --audit-level=high
-      # Full tree, including dev tooling, is informational and does not fail the build. The one ignored
-      # advisory is GHSA-vfj7-8cjw-p6xm (braces, ReDoS): dev-only, reached via eslint-config-next, and no
-      # patched version exists yet. Review by 2026-12-07: drop the ignore and make this step blocking once
-      # a fix ships or the dependency is gone.
-      - run: pnpm audit --audit-level=high --ignore GHSA-vfj7-8cjw-p6xm
-        continue-on-error: true
+      # Full tree, dev tooling included.
+      - run: pnpm audit --audit-level=high
 
   secrets:
     runs-on: ubuntu-latest

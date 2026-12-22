@@ -43,5 +43,6 @@ The tests sign in as the seed user, so more than a few runs within a minute hit 
 
 `.github/workflows/ci.yml` runs these jobs in parallel: `quality` (lint, typecheck, unit tests, build),
 `e2e-api` and `browser` (Postgres and Redis service containers), `docker` (builds both images),
-`audit` (`pnpm audit`; production dependencies gate the build, dev-only advisories do not) and `secrets`
-(gitleaks over the whole commit history). Dependabot proposes weekly updates for npm, Actions and Docker.
+`audit` (`pnpm audit`; high and critical advisories in any dependency, dev tooling included, fail the build)
+and `secrets` (gitleaks over the whole commit history). Dependabot proposes weekly updates for npm, Actions and
+Docker.
